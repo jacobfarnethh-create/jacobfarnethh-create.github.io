@@ -4,259 +4,460 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacob Farneth portfolio</title>
-<meta name="claude:search" content="A one-page student portfolio for a Business Analytics major at Towson University. It lists two class projects, work experience, skills, certifications and contact links. Clean, light and dark themes. Also called a personal site or online resume.">
+<meta name="description" content="Jacob Farneth, Business Analytics major at Towson University. Projects, experience, skills and contact details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: single narrow column, left rail of small labels, dense but calm. */
-:root{--ink:#16212b;--muted:#55636f;--paper:#f4f6f7;--card:#ffffff;--line:#d9dfe3;--accent:#0f6b6f;--mark:#b98512;
---display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8edf0;--muted:#9aa8b3;--paper:#11181e;--card:#18222a;--line:#2a3640;--accent:#4fb3b8;--mark:#e0b04a;color-scheme:dark}}
-:root[data-theme="dark"]{--ink:#e8edf0;--muted:#9aa8b3;--paper:#11181e;--card:#18222a;--line:#2a3640;--accent:#4fb3b8;--mark:#e0b04a;color-scheme:dark}
+:root{--ink:#14202b;--muted:#566471;--paper:#eef1f3;--card:#ffffff;--line:#d5dce1;--accent:#0b6e72;--tag:#ffd34d;--tagink:#14202b;--reg:#12202a;--regtext:#7cf0c0;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e9eef1;--muted:#98a7b2;--paper:#0f161c;--card:#172029;--line:#2a3743;--accent:#58c2c6;--tag:#f2c230;--reg:#0a1217;--regtext:#7cf0c0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e9eef1;--muted:#98a7b2;--paper:#0f161c;--card:#172029;--line:#2a3743;--accent:#58c2c6;--tag:#f2c230;--reg:#0a1217;--regtext:#7cf0c0;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+.top{border-bottom:2px solid var(--ink);background:var(--card)}
+.top .wrap{display:flex;gap:12px 20px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand i{width:22px;height:22px;background:var(--tag);border:2px solid var(--ink);border-radius:4px 10px 4px 4px;position:relative;display:inline-block}
+.brand i::after{content:"";position:absolute;left:4px;top:4px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.top nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.top nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.top nav a:hover{color:var(--ink);border-bottom-color:var(--tag)}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;border:2px solid var(--ink);background:var(--tag);color:var(--tagink);text-decoration:none;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.hero{padding:48px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero h1{font-size:clamp(44px,8vw,76px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+.hero .sub{font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.25;margin:18px 0 0;max-width:22ch;font-weight:500}
+.hero .lede{margin:16px 0 0;max-width:46ch;color:var(--muted)}
+.spec{background:var(--card);border:2px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:6px 6px 0 var(--tag)}
+.spec header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.spec header b{background:var(--tag);color:var(--tagink);padding:2px 8px;border-radius:3px;font-weight:500}
+.spec dl{margin:0;padding:6px 16px 10px}
+.spec .r{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.spec .r:last-child{border-bottom:0}
+.spec dt{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.spec dd{margin:0;font-weight:500}
+.spec dd small{color:var(--muted);font-weight:400}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+section.block{padding:38px 0;border-top:2px solid var(--ink)}
+.tag{display:inline-block;position:relative;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:var(--tag);color:var(--tagink);padding:5px 14px 5px 26px;border:2px solid var(--ink);border-radius:3px 14px 14px 3px;margin:0 0 22px}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.stack{display:grid;gap:22px}
+.receipt{position:relative;background:var(--card);border:1px solid var(--line);border-top:2px dashed var(--ink);padding:22px 26px 30px;box-shadow:0 1px 0 var(--line)}
+.receipt::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-9px;height:10px;background:linear-gradient(135deg,var(--card) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--card) 50%,transparent 50%) 0 0/14px 10px;background-repeat:repeat-x}
+.line{display:flex;align-items:baseline;gap:10px}
+.line h3{font-size:23px;font-weight:700;line-height:1.2}
+.line .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.line time{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.meta{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:6px 0 12px}
+.receipt ul{margin:0;padding-left:20px}
+.receipt li{margin:6px 0;max-width:66ch}
+.receipt ul.chips{padding-left:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;list-style:none}
+.chips li{margin:0;font-family:var(--mono);font-size:12px;padding:3px 10px;border:1px solid var(--ink);border-radius:999px}
+.chips.gray li{border-color:transparent;background:var(--paper);color:var(--muted)}
+.dash{margin:18px 0 14px;padding:16px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--paper)}
+.dash h4{margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.card ul.kpis,.kpis{padding-left:0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.kpis li{margin:0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.kpis b{display:block;font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.15;overflow-wrap:anywhere}
+.kpis span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.split{margin:16px 0 0}
+.split p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.bar{display:flex;height:26px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--card)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.dash .note{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.mchart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;margin:8px 0 0;padding:0;list-style:none}
+.mchart li{margin:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mchart li i{display:block;width:100%;height:var(--h);background:var(--line);border-radius:3px 3px 0 0;min-height:3px}
+.mchart li.hot i{background:var(--accent)}
+.mchart li b{font-weight:500;color:var(--ink);margin-bottom:3px}
+.mchart li span{margin-top:4px}
+.keep{display:grid;gap:8px;margin-top:4px}
+.keep>div{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px}
+.keep .bar{height:16px}.keep small{color:var(--muted);font-size:11px}
+.keep em{font-style:normal;color:var(--ink);text-align:right}
+@media (max-width:520px){.keep>div{grid-template-columns:100px 1fr 36px}}
+.storelink{margin:12px 0 0;font-family:var(--mono);font-size:13px}.pc{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px}
+.pb{display:grid;gap:3px}
+.pb i{display:block;height:9px;border-radius:2px}
+.pb i.a{background:var(--line)}.pb i.b{background:var(--accent)}
+.pr em{font-style:normal;color:var(--ink);text-align:right}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.sw.g{background:var(--line);margin-left:0}.sw.t{background:var(--accent)}
+@media (max-width:520px){.pr{grid-template-columns:96px 1fr 84px}}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0 14px}
+.quotes figure{margin:0;padding:10px 14px;border-left:3px solid var(--tag);background:var(--paper)}
+.quotes blockquote{margin:0;font-style:italic}
+.quotes figcaption{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.subhead{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.expnote{margin:0 0 20px;max-width:66ch;font-size:17px;color:var(--muted)}
+.about p{margin:0 0 12px;max-width:66ch;font-size:18px}
+.about p:last-child{margin:0}
+@media (max-width:560px){.line{flex-wrap:wrap}.line .lead{display:none}.receipt{padding:20px 18px 28px}}
+.register{background:var(--reg);color:#e6f1f2;border:2px solid var(--ink);border-radius:12px;padding:24px;box-shadow:6px 6px 0 var(--tag)}
+.register h3{font-size:24px;font-weight:700;color:#fff}
+.register .lede{margin:8px 0 18px;max-width:64ch;color:#b9c8cd}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:12px;color:#9fb1b8;text-transform:uppercase;letter-spacing:.04em}
+.calc input{font:500 17px var(--mono);padding:9px 10px;border:1px solid #3a4c57;border-radius:6px;background:#0d171d;color:#fff;width:100%}
+.display{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.display div{background:#050b0f;border:1px solid #28404a;border-radius:8px;padding:12px 14px}
+.display b{display:block;font:500 26px/1.2 var(--mono);color:var(--regtext);font-variant-numeric:tabular-nums}
+.display span{font-family:var(--mono);font-size:11px;color:#8ea2aa;text-transform:uppercase;letter-spacing:.05em}
+.register .note{font-size:13px;color:#9fb1b8;margin:14px 0 0;max-width:66ch}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:22px 24px}
+.card + .card{margin-top:18px}
+.skillrow{display:grid;grid-template-columns:130px 1fr;gap:6px 16px;padding:10px 0;border-top:1px dashed var(--line)}
+.skillrow:first-child{border-top:0;padding-top:0}
+.skillrow dt{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:3px}
+.skillrow dd{margin:0}
+dl.skills{margin:0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cert{border:2px solid var(--accent);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;position:relative}
+.cert b{font-weight:600}
+.cert span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cert::after{content:"CERTIFIED";position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent);padding:1px 5px;border-radius:2px;transform:rotate(3deg)}
+.cert b{padding-right:74px}
+@media (max-width:640px){.skillrow{grid-template-columns:1fr}}
+.card h3{font-size:23px;font-weight:700;line-height:1.2}
+.card .meta{margin-top:6px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:6px 0;max-width:66ch}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px}
+.courses h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:8px}
+.courses ul{list-style:none;padding:0}
+.courses li{display:flex;gap:8px;align-items:baseline;margin:5px 0}
+.courses li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line);min-width:10px;transform:translateY(-4px)}
+.courses li small{order:2;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.courses li span{order:0}
+.contact p{margin:0 0 8px}
+.contact .big{font-family:var(--display);font-size:clamp(24px,4vw,32px);font-weight:700;line-height:1.2;margin-bottom:14px;max-width:24ch}
+.contact dl{margin:14px 0 0;display:grid;grid-template-columns:110px 1fr;gap:8px 14px}
+.contact dt{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:3px}
+.contact dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+footer{padding:26px 0 48px;border-top:2px solid var(--ink);color:var(--muted);font-family:var(--mono);font-size:12px}
+@media (max-width:560px){.contact dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<style>
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-.top strong{font-family:var(--display);font-size:18px;font-weight:600}
-.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-.top nav a{color:var(--muted);text-decoration:none}
-.top nav a:hover{color:var(--accent)}
-.hero{padding:56px 0 40px}
-.hero .tag{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}
-.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:600}
-.hero p.lead{max-width:62ch;font-size:18px;color:var(--ink);margin:18px 0 0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:32px 0 0}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.fact b{display:block;font-family:var(--display);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
-.fact span{font-size:13px;color:var(--muted)}
-</style>
 <header class="top">
-  <div class="wrap">
-    <strong>Jacob Farneth</strong>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#tool">Try it</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<div class="wrap">
+<div class="brand"><i aria-hidden="true"></i>Jacob Farneth</div>
+<nav aria-label="Sections">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#tool">Try it</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
 </header>
 <main>
 <section class="hero">
-  <div class="wrap">
-    <p class="tag">Business Analytics student, Towson University</p>
-    <h1>I turn sales and financial data into clear recommendations.</h1>
-    <p class="lead">I'm a Business Analytics major with minors in Finance and Public Health. I'm looking for a Summer 2027 internship in analytics or finance, and I graduate in December 2027.</p>
-    <div class="facts">
-      <div class="fact"><b>3.51</b><span>Cumulative GPA, out of 4.0</span></div>
-      <div class="fact"><b>3.68</b><span>Business coursework GPA</span></div>
-      <div class="fact"><b>100+</b><span>eBay sales, 100% positive feedback</span></div>
-      <div class="fact"><b>Dec 2027</b><span>Expected graduation</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<div>
+<p class="eyebrow">Business Analytics &middot; Towson University</p>
+<h1>Jacob Farneth</h1>
+<p class="sub">I like turning numbers into decisions.</p>
+<p class="lede">Looking for a 2027 internship (Summer or Fall) in analytics or finance.</p>
+<div class="links">
+<a class="btn" href="#projects">View projects</a>
+<a class="btn alt" href="Jacob-Farneth-Resume.pdf">Download resume (PDF)</a>
+</div>
+</div>
+<aside class="spec" aria-label="Item specifics">
+<header><span>Item specifics</span><b>Open to offers</b></header>
+<dl>
+<div class="r"><dt>Major</dt><dd>Business Analytics, B.S.</dd></div>
+<div class="r"><dt>Minors</dt><dd>Finance, Public Health</dd></div>
+<div class="r"><dt>Graduating</dt><dd>December 2027</dd></div>
+<div class="r"><dt>GPA</dt><dd>3.51 overall <small>/ 3.68 business courses</small></dd></div>
+<div class="r"><dt>Looking for</dt><dd>2027 internship <small>/ Summer or Fall</small></dd></div>
+<div class="r"><dt>Locations</dt><dd>Towson, Baltimore, Bel Air <small>/ Washington, DC</small></dd></div>
+<div class="r"><dt>Feedback</dt><dd>62 eBay feedback <small>/ Above Standard seller</small></dd></div>
+</dl>
+</aside>
+</div>
 </section>
-
-<style>
-section.block{padding:36px 0;border-top:1px solid var(--line)}
-.block .wrap{display:grid;grid-template-columns:150px 1fr;gap:12px 32px}
-.block h2{font-size:15px;font-family:var(--body);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
-.card + .card{margin-top:16px}
-.card h3{font-size:22px;font-weight:600;line-height:1.25}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:6px 0 12px}
-.card ul{margin:0;padding-left:20px}
-.card li{margin:6px 0;max-width:64ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.card ul.chips{padding-left:0}
-.chips li{margin:0;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
-@media (max-width:640px){.block .wrap{grid-template-columns:1fr}}
-</style>
+<section class="block about" id="about">
+<div class="wrap">
+<h2 class="tag">About me</h2>
+<p>I've always had a knack for business. I've been "selling" since I could talk. Now I'm a Business Analytics major at Towson University with minors in Finance and Public Health, and I'm interested in how data gets used in finance and in health care.</p>
+<p>I've sold on eBay since 2023, so I've handled pricing, shipping and customer questions myself. I'm looking for a 2027 internship (Summer or Fall) where I can learn from a team and work on real analysis.</p>
+</div>
+</section>
 <section class="block" id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <div>
-      <article class="card">
-        <h3>Business Performance Analysis</h3>
-        <div class="meta"><span>Spring 2026</span><span>Team of four</span><span>Simulated company</span></div>
-        <ul>
-          <li>Analyzed product sales, regional performance, profitability and financial projections for a simulated company.</li>
-          <li>Identified underperforming product lines and evaluated growth opportunities.</li>
-          <li>Put together recommendations to improve business performance and address operational risks.</li>
-        </ul>
-        <ul class="chips" aria-label="Skills used"><li>Excel</li><li>Data analysis</li><li>Financial projections</li><li>Teamwork</li></ul>
-      </article>
-      <article class="card">
-        <h3>StockTrak Investment Portfolio Simulation</h3>
-        <div class="meta"><span>Fall 2026</span><span>FIN 331, Principles of Financial Management</span></div>
-        <ul>
-          <li>Managed a simulated $100,000 portfolio of stocks, ETFs and bonds over 43 days, benchmarked against the S&amp;P 500.</li>
-          <li>Wrote a final report analyzing sector concentration, risk tolerance and trading decisions.</li>
-        </ul>
-        <ul class="chips" aria-label="Skills used"><li>Portfolio analysis</li><li>Risk analysis</li><li>Written reporting</li></ul>
-      </article>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Projects</h2>
+<div class="stack">
+<article class="receipt">
+<div class="line"><h3>Business Performance Analysis</h3><span class="lead"></span><time>Spring 2026</time></div>
+<div class="meta">Team of four &middot; Simulated company</div>
+<ul>
+<li>Analyzed product sales, regional performance, profitability and financial projections for a simulated company.</li>
+<li>Found that every region, product and sales rep grew from 2024 to 2025, with total cases sold more than doubling.</li>
+<li>Built a simulation model estimating about an 88% chance of reaching the 2026 profit goal.</li>
+<li>Flagged Pretzels as the one product projected to miss its 2026 target, and Corn Chips as the highest profit per case.</li>
+<li>Put together recommendations to improve business performance and address operational risks.</li>
+</ul>
+<div class="dash" role="group" aria-label="Cases sold by product">
+<h4>Cases sold by product, 2024 vs 2025</h4>
+<div class="pc">
+<div class="pr"><span>Potato Chips</span><div class="pb"><i class="a" style="width:42%"></i><i class="b" style="width:100%"></i></div><em>3.5M to 8.2M</em></div>
+<div class="pr"><span>Pretzels</span><div class="pb"><i class="a" style="width:31%"></i><i class="b" style="width:70%"></i></div><em>2.5M to 5.7M</em></div>
+<div class="pr"><span>Cheese Crackers</span><div class="pb"><i class="a" style="width:26%"></i><i class="b" style="width:57%"></i></div><em>2.1M to 4.7M</em></div>
+<div class="pr"><span>Corn Chips</span><div class="pb"><i class="a" style="width:17%"></i><i class="b" style="width:21%"></i></div><em>1.4M to 1.8M</em></div>
+</div>
+<p class="note"><span class="sw g"></span>2024 <span class="sw t"></span>2025. Recreated from our Excel pivot table. The company and its data are simulated.</p>
+</div>
+<ul class="chips" aria-label="Skills used"><li>Excel</li><li>Data analysis</li><li>Financial projections</li><li>Teamwork</li></ul>
+</article>
+<article class="receipt">
+<div class="line"><h3>StockTrak Investment Portfolio Simulation</h3><span class="lead"></span><time>Fall 2026</time></div>
+<div class="meta">FIN 331 &middot; Principles of Financial Management</div>
+<ul>
+<li>Managed a simulated $100,000 portfolio of stocks, ETFs and bonds over 43 days, benchmarked against the S&amp;P 500.</li>
+<li>Wrote a final report analyzing sector concentration, risk tolerance and trading decisions.</li>
+</ul>
+<ul class="chips" aria-label="Skills used"><li>Portfolio analysis</li><li>Risk analysis</li><li>Written reporting</li></ul>
+</article>
+<article class="receipt">
+<div class="line"><h3>Internship Search Organizer</h3><span class="lead"></span><time>Fall 2026 to present</time></div>
+<div class="meta">Personal project &middot; Excel</div>
+<ul>
+<li>Built an Excel workbook to run my internship search: resume submissions, networking contacts, interviews and career websites in one place.</li>
+<li>Track each application's date, status and follow-ups so deadlines don't slip.</li>
+</ul>
+<ul class="chips" aria-label="Skills used"><li>Excel</li><li>Organization</li><li>Tracking and reporting</li></ul>
+</article>
+</div>
+</div>
 </section>
-
 <section class="block" id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <div>
-      <article class="card">
-        <h3>Independent Online Seller, eBay</h3>
-        <div class="meta"><span>2023 to present</span><span>Remote</span></div>
-        <ul>
-          <li>Handle every listing, price and shipment myself.</li>
-          <li>Completed 100+ sales while keeping 100% positive buyer feedback.</li>
-          <li>Write listings, pack each order carefully and track shipments so orders arrive in good condition.</li>
-          <li>Answer buyer questions.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3>Cashier, Redner's Warehouse Market</h3>
-        <div class="meta"><span>Mar 2022 to Sep 2023</span><span>Bel Air, MD</span></div>
-        <ul>
-          <li>Processed cash, card and digital payments accurately, following cash-control and void procedures.</li>
-          <li>Counted and secured my drawer in the safe at the end of each shift.</li>
-          <li>Trained new employees on register operations and covered shifts for coworkers.</li>
-        </ul>
-      </article>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Experience</h2>
+<p class="expnote">My work has been a mix. I've sold and delivered on my own, and I've worked on a team as a cashier and on class projects. The common thread is pricing, demand and customers, which is what I'm now studying to analyze with data.</p>
+<p class="subhead">Side ventures</p>
+<div class="stack">
+<article class="receipt">
+<div class="line"><h3>Schooling Is Supercooling, Teachers Pay Teachers</h3><span class="lead"></span><time>2022 to present</time></div>
+<div class="meta">Store owner &middot; Online</div>
+<ul>
+<li>Created and sell lecture slides, guided notes and printables, mostly psychology and health for high school and college students.</li>
+<li>Rated 5.0 out of 5 across 5 reviews. 170 sales and about $439 in sales so far.</li>
+<li>Started the store in March 2022, junior year, while studying for my own AP exams.</li>
+<li>I tracked my sales by month: they peak in exam season and back-to-school season. Still earning income from the store today.</li>
+</ul>
+<div class="dash" role="group" aria-label="Store dashboard">
+<h4>Store dashboard</h4>
+<ul class="kpis">
+<li><b>170</b><span>Sales</span></li>
+<li><b>$439</b><span>Total sales</span></li>
+<li><b>$191</b><span>Earnings kept</span></li>
+<li><b>9</b><span>Products listed</span></li>
+<li><b>5.0</b><span>Rating, 5 reviews</span></li>
+</ul>
+<div class="split">
+<p><strong>When people buy.</strong> Sales by calendar month, March 2022 to December 2026. More than 3 in 4 sales landed in March to May (AP exam season) and September to December (back to school).</p>
+<ol class="mchart" aria-label="Number of sales by month"><li style="--h:42%"><b>10</b><i></i><span title="Jan">J</span></li><li style="--h:42%"><b>10</b><i></i><span title="Feb">F</span></li><li class="hot" style="--h:100%"><b>24</b><i></i><span title="Mar">M</span></li><li class="hot" style="--h:96%"><b>23</b><i></i><span title="Apr">A</span></li><li class="hot" style="--h:62%"><b>15</b><i></i><span title="May">M</span></li><li style="--h:21%"><b>5</b><i></i><span title="Jun">J</span></li><li style="--h:12%"><b>3</b><i></i><span title="Jul">J</span></li><li style="--h:46%"><b>11</b><i></i><span title="Aug">A</span></li><li class="hot" style="--h:67%"><b>16</b><i></i><span title="Sep">S</span></li><li class="hot" style="--h:79%"><b>19</b><i></i><span title="Oct">O</span></li><li class="hot" style="--h:88%"><b>21</b><i></i><span title="Nov">N</span></li><li class="hot" style="--h:54%"><b>13</b><i></i><span title="Dec">D</span></li></ol>
+</div>
+<div class="split">
+<p><strong>Best years.</strong> 2022 and 2023 were the biggest, at $142 and $125 in sales. I've left the store alone since then, and it still made 12 sales in 2026. (2022 starts in March.)</p>
+<div class="keep years">
+<div><span>2022 <small>49 sales</small></span><div class="bar"><i style="width:100%"></i></div><em>$142</em></div>
+<div><span>2023 <small>51 sales</small></span><div class="bar"><i style="width:88%"></i></div><em>$125</em></div>
+<div><span>2024 <small>39 sales</small></span><div class="bar"><i style="width:60%"></i></div><em>$86</em></div>
+</div>
+</div>
+<div class="split">
+<p><strong>What I keep per $1.</strong> TPT takes a 45% commission plus a flat $0.30 on every sale, so cheap files keep less. My $4.50 bundle keeps 48 cents of each dollar. A $1 set of notes keeps 25. The bundle brought in about half of all my earnings.</p>
+<div class="keep">
+<div><span>$1.00 guided notes</span><div class="bar"><i style="width:25%"></i></div><em>25&cent;</em></div>
+<div><span>$2.61 clinical set</span><div class="bar"><i style="width:44%"></i></div><em>44&cent;</em></div>
+<div><span>$4.50 bundle</span><div class="bar"><i style="width:48%"></i></div><em>48&cent;</em></div>
+</div>
+</div>
+<p class="note">From my TPT sales report, 169 orders from other buyers, March 2022 to Dec 2026. Buyer names left out.</p>
+</div>
+<p class="storelink"><a href="https://www.teacherspayteachers.com/store/schooling-is-supercooling" target="_blank" rel="noopener">View the store on Teachers Pay Teachers &rarr;</a></p>
+<div class="quotes" aria-label="Customer reviews">
+<figure><blockquote>Great resource! My students were engaged while using the resource.</blockquote><figcaption>Teacher, verified TPT purchase &middot; Jun 2024 &middot; 5 stars</figcaption></figure>
+<figure><blockquote>My students loved using this resource. Thank you.</blockquote><figcaption>Teacher, verified TPT purchase &middot; Aug 2024 &middot; 5 stars</figcaption></figure>
+<figure><blockquote>Instead of using it as notes, I used it as a matching game for my students.</blockquote><figcaption>Teacher, verified TPT purchase &middot; May 2023 &middot; 5 stars</figcaption></figure>
+</div>
+<ul class="chips gray" aria-label="Skills"><li>Online sales</li><li>Content creation</li><li>Demand patterns</li></ul>
+</article>
+<article class="receipt">
+<div class="line"><h3>Online Seller, eBay</h3><span class="lead"></span><time>2023 to present</time></div>
+<div class="meta">Remote</div>
+<ul>
+<li>Handle every listing, price and shipment myself.</li>
+<li>Earned 62 pieces of buyer feedback and an Above Standard seller level, with no returns or defects in 2026.</li>
+<li>Write listings, pack each order carefully and track shipments so orders arrive in good condition.</li>
+<li>Answer buyer questions.</li>
+</ul>
+<div class="quotes" aria-label="Buyer feedback">
+<figure><blockquote>He provided a very personal experience, such as messaging for updates, writing handwritten notes, and even including extras in the shipping. ... He is amazing and has a bright future as far as an eBay seller.</blockquote><figcaption>eBay buyer, verified purchase</figcaption></figure>
+<figure><blockquote>Great Communications, Fast Shipping, THANKS FOR MAKING EBAY A FUN PLACE TO SHOP</blockquote><figcaption>eBay buyer, verified purchase</figcaption></figure>
+<figure><blockquote>Book in excellent condition! Shipping was quick!</blockquote><figcaption>eBay buyer, verified purchase</figcaption></figure>
+</div>
+<ul class="chips gray" aria-label="Skills"><li>Pricing</li><li>Margins</li><li>Shipping</li><li>Customer service</li></ul>
+</article>
+</div>
+<p class="subhead" style="margin-top:34px">Jobs</p>
+<div class="stack">
+<article class="receipt">
+<div class="line"><h3>Delivery Driver, DoorDash</h3><span class="lead"></span><time>Summer 2024 and 2025</time></div>
+<div class="meta">Delivery &middot; While off from school</div>
+<ul>
+<li>Picked up and delivered customer orders on my own schedule.</li>
+<li>Planned my own hours and routes.</li>
+</ul>
+<ul class="chips gray" aria-label="Skills"><li>Time management</li><li>Route planning</li><li>Customer service</li></ul>
+</article>
+<article class="receipt">
+<div class="line"><h3>Cashier, Redner's Warehouse Market</h3><span class="lead"></span><time>Mar 2022 to Sep 2023</time></div>
+<div class="meta">Bel Air, MD</div>
+<ul>
+<li>Processed cash, card and digital payments accurately, following cash-control and void procedures.</li>
+<li>Counted and secured my drawer in the safe at the end of each shift.</li>
+<li>Trained new employees on register operations and covered shifts for coworkers.</li>
+</ul>
+<ul class="chips gray" aria-label="Skills"><li>Cash handling</li><li>Accuracy</li><li>Training others</li><li>Customer service</li></ul>
+</article>
+</div>
+</div>
 </section>
-
-<style>
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.calc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.calc input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
-.out .fact b{font-size:22px}
-.out .good b{color:var(--accent)}
-.note{font-size:13px;color:var(--muted);margin:14px 0 0;max-width:64ch}
-.lede{margin:0 0 16px;max-width:64ch}
-</style>
 <section class="block" id="tool">
-  <div class="wrap">
-    <h2>Try it</h2>
-    <div class="card">
-      <h3>eBay profit calculator</h3>
-      <p class="lede">After 100+ sales, I check every listing the same way: what do I keep after cost, shipping and fees? Change the numbers to see profit, margin and the lowest price that still breaks even.</p>
-      <form class="calc" id="calc" onsubmit="return false">
-        <label for="price">Sale price ($)<input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="40"></label>
-        <label for="cost">Item cost ($)<input id="cost" type="number" inputmode="decimal" min="0" step="0.01" value="12"></label>
-        <label for="ship">Shipping I pay ($)<input id="ship" type="number" inputmode="decimal" min="0" step="0.01" value="6"></label>
-        <label for="fee">Selling fee (%)<input id="fee" type="number" inputmode="decimal" min="0" max="99" step="0.01" value="13"></label>
-        <label for="fixed">Fee per order ($)<input id="fixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.40"></label>
-      </form>
-      <div class="out" aria-live="polite">
-        <div class="fact good"><b id="o-profit">$16.40</b><span>Profit</span></div>
-        <div class="fact good"><b id="o-margin">41.0%</b><span>Margin on sale price</span></div>
-        <div class="fact"><b id="o-fees">$5.60</b><span>Fees paid</span></div>
-        <div class="fact"><b id="o-be">$21.15</b><span>Break-even price</span></div>
-      </div>
-      <p class="note">These are example numbers, not my real sales data. Fee rates change by category and seller, so enter your own. This ignores taxes and promoted listing fees.</p>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Try it</h2>
+<div class="register">
+<h3>eBay profit calculator</h3>
+<p class="lede">With every eBay listing, I check the same thing: what do I keep after cost, shipping and fees? Change the numbers to see profit, margin and the lowest price that still breaks even.</p>
+<form class="calc" id="calc" onsubmit="return false">
+<label for="price">Sale price ($)<input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="40"></label>
+<label for="cost">Item cost ($)<input id="cost" type="number" inputmode="decimal" min="0" step="0.01" value="12"></label>
+<label for="ship">Shipping I pay ($)<input id="ship" type="number" inputmode="decimal" min="0" step="0.01" value="6"></label>
+<label for="fee">Selling fee (%)<input id="fee" type="number" inputmode="decimal" min="0" max="99" step="0.01" value="13"></label>
+<label for="fixed">Fee per order ($)<input id="fixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.40"></label>
+</form>
+<div class="display" aria-live="polite">
+<div><b id="o-profit">$16.40</b><span>Profit</span></div>
+<div><b id="o-margin">41.0%</b><span>Margin on sale price</span></div>
+<div><b id="o-fees">$5.60</b><span>Fees paid</span></div>
+<div><b id="o-be">$21.15</b><span>Break-even price</span></div>
+</div>
+<p class="note">These are example numbers, not my real sales data. Fee rates change by category and seller, so enter your own. This ignores taxes and promoted listing fees.</p>
+</div>
+</div>
 </section>
-
-<style>
-.skillrow{display:grid;grid-template-columns:130px 1fr;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}
-.skillrow:first-of-type{border-top:0;padding-top:0}
-.skillrow dt{font-size:14px;color:var(--muted)}
-.skillrow dd{margin:0}
-dl.skills{margin:0}
-.cert{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
-.cert:first-child{border-top:0;padding-top:0}
-.cert span{color:var(--muted);font-size:14px}
-@media (max-width:640px){.skillrow{grid-template-columns:1fr}}
-</style>
 <section class="block" id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <div>
-      <div class="card">
-        <dl class="skills">
-          <div class="skillrow"><dt>Technical</dt><dd>Microsoft Excel, data analysis, statistical analysis, business analytics models, financial analysis, portfolio and risk analysis</dd></div>
-          <div class="skillrow"><dt>Professional</dt><dd>Problem-solving, attention to detail, team collaboration, written and oral communication, time management</dd></div>
-          <div class="skillrow"><dt>Learning next</dt><dd>Data visualization and data mining coursework, SQL</dd></div>
-        </dl>
-      </div>
-      <div class="card">
-        <div class="cert"><div>Microsoft Office Specialist: Excel Associate</div><span>March 2026</span></div>
-        <div class="cert"><div>Social Media Marketing Certification, HubSpot Academy</div><span>March 2026</span></div>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Skills</h2>
+<div class="card">
+<dl class="skills">
+<div class="skillrow"><dt>Technical</dt><dd>Microsoft Excel, data analysis, statistical analysis, business analytics models, financial analysis, portfolio and risk analysis</dd></div>
+<div class="skillrow"><dt>Professional</dt><dd>Problem-solving, attention to detail, team collaboration, self-motivation, customer service, written and oral communication, time management</dd></div>
+<div class="skillrow"><dt>Learning next</dt><dd>Data visualization and data mining coursework, SQL</dd></div>
+</dl>
+</div>
+<div class="certs" style="margin-top:18px">
+<div class="cert"><b>Microsoft Office Specialist: Excel Associate</b><span>March 2026</span></div>
+<div class="cert"><b>Social Media Marketing, HubSpot Academy</b><span>March 2026</span></div>
+</div>
+</div>
 </section>
-
 <section class="block" id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="card">
-      <h3>Towson University, College of Business &amp; Economics</h3>
-      <div class="meta"><span>Towson, MD</span><span>Expected December 2027</span></div>
-      <ul>
-        <li>Bachelor of Science in Business Analytics. Minors in Finance and Public Health.</li>
-        <li>Cumulative GPA 3.51/4.0. Business coursework GPA 3.68/4.0.</li>
-        <li>Relevant coursework: Business Analytics, Statistics, Business Communications, Principles of Financial Management, Financial Accounting, Economics.</li>
-      </ul>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Education</h2>
+<div class="card">
+<h3>Towson University, College of Business &amp; Economics</h3>
+<div class="meta">Towson, MD &middot; Expected December 2027</div>
+<ul>
+<li>Bachelor of Science in Business Analytics. Minors in Finance and Public Health.</li>
+<li>High School Diploma, C. Milton Wright High School, Bel Air, MD (2019 to 2023).</li>
+<li>Transferred from Binghamton University, where I completed my first year (Aug 2023 to May 2024).</li>
+<li>Cumulative GPA 3.51/4.0. Business coursework GPA 3.68/4.0.</li>
+</ul>
+</div>
+<div class="card courses">
+<div>
+<h3>Coursework</h3>
+<ul>
+<li><span>Business Analytics</span><small>Fall 2026</small></li>
+<li><span>Principles of Financial Management</span><small>Fall 2026</small></li>
+<li><span>Organization Theory</span><small>Fall 2026</small></li>
+<li><span>Business Communications</span><small>Spring 2026</small></li>
+<li><span>Marketing and Creativity</span><small>Spring 2026</small></li>
+<li><span>Introduction to Public Health</span><small>Minor</small></li>
+<li><span>Health Communication</span><small>Minor</small></li>
+</ul>
+</div>
+<div>
+<h3>Coming up</h3>
+<ul>
+<li><span>Data Mining for Business Analytics</span></li>
+<li><span>Business Intelligence</span></li>
+<li><span>Data Visualization and Dashboards</span></li>
+<li><span>Applied Data Analytics</span></li>
+<li><span>Financial Modeling in Corporate Finance</span></li>
+<li><span>Operations Management</span></li>
+</ul>
+</div>
+</div>
+</div>
 </section>
-
-<style>
-.contact p{margin:0 0 10px}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);text-decoration:none;font-weight:600}
-.btn.alt{background:transparent;color:var(--accent)}
-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-</style>
 <section class="block" id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <div class="card contact">
-      <p>I'm looking for a Summer 2027 business internship with interest in analytics and finance. The best way to reach me is email.</p>
-      <p>Email: <strong>jacobfarnethh@gmail.com</strong></p>
-      <p>LinkedIn: <strong>linkedin.com/in/jake-farneth</strong></p>
-      <div class="links">
-        <a class="btn" href="mailto:jacobfarnethh@gmail.com">Email me</a>
-        <a class="btn alt" href="https://www.linkedin.com/in/jake-farneth">LinkedIn</a>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<h2 class="tag">Contact</h2>
+<div class="card contact">
+<p class="big">Want to talk about a 2027 internship?</p>
+<p>I'm open to Summer or Fall, in analytics and finance, around Towson, Baltimore, Bel Air and Washington, DC. Email is the best way to reach me.</p>
+<dl>
+<dt>Email</dt><dd>jacobfarnethh@gmail.com</dd>
+<dt>Phone</dt><dd><a href="tel:+16676680258">667-668-0258</a></dd>
+<dt>LinkedIn</dt><dd>linkedin.com/in/jake-farneth</dd>
+</dl>
+<div class="links">
+<a class="btn" href="mailto:jacobfarnethh@gmail.com">Email me</a>
+<a class="btn alt" href="https://www.linkedin.com/in/jake-farneth">LinkedIn</a>
+<a class="btn alt" href="Jacob-Farneth-Resume.pdf">Download resume (PDF)</a>
+</div>
+</div>
+</div>
 </section>
 </main>
 <script>
 (function(){
-  var ids=["price","cost","ship","fee","fixed"],el={};
-  ids.forEach(function(i){el[i]=document.getElementById(i)});
-  var money=function(n){return (n<0?"-$":"$")+Math.abs(n).toFixed(2)};
-  function num(i){var v=parseFloat(el[i].value);return isFinite(v)&&v>=0?v:0}
-  function run(){
-    var p=num("price"),c=num("cost"),s=num("ship"),f=Math.min(num("fee"),99)/100,x=num("fixed");
-    var fees=p*f+(p>0?x:0),profit=p-c-s-fees;
-    document.getElementById("o-profit").textContent=money(profit);
-    document.getElementById("o-margin").textContent=p>0?(profit/p*100).toFixed(1)+"%":"n/a";
-    document.getElementById("o-fees").textContent=money(fees);
-    document.getElementById("o-be").textContent=money((c+s+x)/(1-f));
-  }
-  ids.forEach(function(i){el[i].addEventListener("input",run)});
-  run();
+var ids=["price","cost","ship","fee","fixed"],el={};
+ids.forEach(function(i){el[i]=document.getElementById(i)});
+var money=function(n){return (n<0?"-$":"$")+Math.abs(n).toFixed(2)};
+function num(i){var v=parseFloat(el[i].value);return isFinite(v)&&v>=0?v:0}
+function run(){
+var p=num("price"),c=num("cost"),s=num("ship"),f=Math.min(num("fee"),99)/100,x=num("fixed");
+var fees=p*f+(p>0?x:0),profit=p-c-s-fees;
+document.getElementById("o-profit").textContent=money(profit);
+document.getElementById("o-margin").textContent=p>0?(profit/p*100).toFixed(1)+"%":"n/a";
+document.getElementById("o-fees").textContent=money(fees);
+document.getElementById("o-be").textContent=money((c+s+x)/(1-f));
+}
+ids.forEach(function(i){el[i].addEventListener("input",run)});
+run();
 })();
 </script>
-<footer><div class="wrap">Jacob Farneth, Towson, MD</div></footer>
+<footer><div class="wrap">Jacob Farneth &middot; Towson, MD</div></footer>
 </body>
 </html>
